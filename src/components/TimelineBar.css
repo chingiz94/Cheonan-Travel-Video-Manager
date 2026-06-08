@@ -1,0 +1,97 @@
+.timeline-wrap {
+  padding: 12px 14px 8px;
+  background: var(--bg-elevated);
+  border-top: 0.5px solid var(--divider);
+}
+
+.timeline-bar {
+  position: relative;
+  height: 28px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0; right: 0;
+  height: 4px;
+  background: var(--bg-input);
+  border-radius: 2px;
+}
+
+.timeline-dim {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  background: rgba(0,0,0,0.12);
+  z-index: 1;
+}
+
+.timeline-selected {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  background: var(--accent);
+  opacity: 0.7;
+  z-index: 2;
+  border-radius: 2px;
+}
+
+.timeline-current-bar {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  z-index: 5;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.timeline-handle {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(0,122,255,0.3);
+  pointer-events: none;
+  transition: transform 0.05s;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  z-index: 4;
+  border-radius: 1px;
+}
+
+.in-marker  { background: var(--accent-green); }
+.out-marker { background: var(--accent-red); }
+
+.marker-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.in-marker  .marker-label { background: var(--accent-green); }
+.out-marker .marker-label { background: var(--accent-red); }

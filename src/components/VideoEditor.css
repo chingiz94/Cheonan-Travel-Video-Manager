@@ -1,0 +1,230 @@
+.video-editor {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xl);
+  border: 0.5px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top bar ── */
+.editor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border-bottom: 0.5px solid var(--divider);
+  gap: 10px;
+}
+
+.nav-btn {
+  background: var(--bg-input);
+  border: none;
+  color: var(--text-secondary);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.nav-btn:not(:disabled):hover {
+  background: var(--accent);
+  color: white;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.editor-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 0.8rem;
+}
+
+.editor-time {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.editor-counter {
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.editor-filename {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-empty-hint {
+  color: var(--text-placeholder);
+  font-size: 0.8rem;
+}
+
+/* ── Video ── */
+.editor-video-wrap {
+  position: relative;
+  background: #000;
+  aspect-ratio: 16/9;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editor-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.editor-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.3);
+  gap: 10px;
+  background: #0a0a0a;
+}
+
+.editor-placeholder .placeholder-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.editor-placeholder p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.editor-placeholder .hint {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.25);
+}
+
+.editor-placeholder kbd {
+  background: rgba(255,255,255,0.1);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.72rem;
+}
+
+.editor-segment-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.editor-segment-badge span {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* ── Snapshot controls ── */
+.snapshot-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 0.5px solid var(--divider);
+  background: var(--bg-elevated);
+}
+
+.snapshot-label {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.snapshot-select {
+  background: var(--bg-input);
+  border: none;
+  color: var(--text-primary);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.capturing-hint {
+  font-size: 0.68rem;
+  color: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ── Key hints ── */
+.editor-key-hints {
+  display: flex;
+  gap: 16px;
+  padding: 7px 14px;
+  border-top: 0.5px solid var(--divider);
+  background: var(--bg-elevated);
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+.editor-key-hints kbd {
+  background: var(--bg-input);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 500;
+  margin-right: 3px;
+  border: none;
+}

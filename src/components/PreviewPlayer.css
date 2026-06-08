@@ -1,0 +1,128 @@
+.preview-player {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-xl);
+  border: 0.5px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--divider);
+}
+
+.preview-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.preview-empty-hint {
+  font-size: 0.72rem;
+  color: var(--text-placeholder);
+}
+
+.preview-info {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.preview-video-wrap {
+  background: #0a0a0a;
+  aspect-ratio: 16/9;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-video {
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.2);
+  font-size: 0.85rem;
+}
+
+.preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-top: 0.5px solid var(--divider);
+  background: var(--bg-elevated);
+}
+
+.preview-play-btn {
+  background: var(--accent);
+  border: none;
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.12s, filter 0.12s;
+  box-shadow: 0 2px 8px rgba(0,122,255,0.3);
+}
+
+.preview-play-btn:not(:disabled):hover {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+.preview-play-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.preview-segment-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.preview-seg-chip {
+  background: var(--bg-input);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 150px;
+  overflow: hidden;
+  font-weight: 500;
+  transition: background 0.12s;
+}
+
+.preview-seg-chip.active {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.seg-duration {
+  opacity: 0.6;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.65rem;
+}
